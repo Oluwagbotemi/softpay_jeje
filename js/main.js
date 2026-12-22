@@ -54,3 +54,11 @@ document.querySelectorAll('.fill-text').forEach((heading) => {
   addEventListener('resize', fill);
   fill();
 });
+
+// Intro video: no autoplay for visitors who prefer reduced motion
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const intro = document.querySelector('.intro');
+  intro.autoplay = false;
+  intro.pause();
+  intro.controls = true;
+}
