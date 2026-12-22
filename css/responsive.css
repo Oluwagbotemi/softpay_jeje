@@ -13,7 +13,7 @@
 }
 
 @media (max-width: 1024px) {
-  :root { --page-gutter: 16px; --radius: 40px; }
+  :root { --page-gutter: 16px; }
   .container { width: calc(100% - 64px); }
 
   /* Header becomes a menu button */
@@ -90,15 +90,17 @@
 }
 
 @media (max-width: 768px) {
-  :root { --page-gutter: 12px; --radius: 32px; }
+  :root { --page-gutter: 12px; }
   .container, .faq { width: calc(100% - 40px); }
   .dark .container, .faq { width: calc(100% - 32px); }
 
-  .hero { margin-top: 12px; }
-  .hero-panel { height: 600px; padding: 12px 20px 32px; }
-  .hero-title img { margin-bottom: 20px; }
+  /* Hero follows the mobile frame in Figma (node 130:1530) */
+  .hero { margin-top: 24px; }
+  .hero-panel { height: 686px; padding: 12px 24px 24px; background-size: auto, 1680px auto; background-position: 0 0, 0 -1150px; }
+  .hero-title img { margin-bottom: 12px; }
+  .hero-copy p { text-wrap: balance; }
   h1 { font-size: 40px; line-height: 46px; }
-  .partners { padding: 24px 20px; }
+  .partners { padding: 24px; }
   .partners-row { flex-direction: column; align-items: stretch; gap: 20px; padding-top: 24px; }
   .partners-row p { font-size: 16px; text-align: center; }
   .marquee { flex: none; margin-left: 0; }
@@ -145,7 +147,6 @@
 
 @media (max-width: 480px) {
   h1, .why-head h2 { font-size: 34px; line-height: 40px; }
-  .hero-panel { height: 560px; }
   .story { height: 168px; }
   .story-logo { width: auto; height: 22px; }
   .story-logo.platedetect img:first-child { width: 24px; height: 22px; }
@@ -162,6 +163,10 @@
 }
 
 @media (max-width: 360px) {
+  .hero-panel { padding-inline: 20px; }
+  h1 { font-size: 30px; line-height: 36px; }
+  .hero-actions .btn-primary { padding: 0 16px; }
+  .btn-watch { padding: 0 14px 0 60px; }
   .stores { width: 100%; gap: 6px; }
   .store { width: 50%; gap: 6px; padding-left: 6px; }
   .store b { font-size: 16px; }

@@ -56,7 +56,7 @@ h1, h2, h3, .lead, .pill-label, .faq, .footer-info { font-family: var(--display)
 
 .hero-content { display: flex; align-items: flex-end; gap: 48px; }
 .hero-title { flex: 1; min-width: 0; }
-.hero-title img { margin-bottom: 24px; }
+.hero-title img { width: 117px; height: 52px; margin-bottom: 24px; }
 h1 { color: #eaeaea; font-size: 48px; font-weight: 800; font-variation-settings: "opsz" 96; line-height: 58px; }
 h1 span { display: block; color: var(--grey); }
 .hero-copy { flex: 0 1 578px; }
