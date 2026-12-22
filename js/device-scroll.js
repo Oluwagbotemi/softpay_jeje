@@ -10,7 +10,9 @@
   const PAUSE = 0.24;
   const PILLS = 3.2;
   const END = 0.16;
-  const GLIDE = 180;        // ms the motion takes to catch up with the scroll
+  // ms the motion takes to catch up with the scroll. Shorter with a mouse,
+  // where the page scroll itself is already smoothed
+  const GLIDE = window.pageScroll && matchMedia('(pointer: fine)').matches ? 80 : 180;
   const START_FILL = 0.36;  // resting fill of an active pill in the design
 
   const root = document.documentElement;
@@ -140,7 +142,9 @@
   scenes.forEach((s) => s.pills.forEach((pill, i) => pill.addEventListener('click', (e) => {
     if (!canPin.matches) return; // main.js handles selection without the pinned scroll
     e.stopPropagation();
-    scrollTo({ top: s.start + s.length * (s.pillsStart + s.pillsShare * (i + 0.5) / s.pills.length), behavior: 'smooth' });
+    const top = s.start + s.length * (s.pillsStart + s.pillsShare * (i + 0.5) / s.pills.length);
+    if (window.pageScroll) window.pageScroll.scrollTo(top, { duration: 1.2 });
+    else scrollTo({ top, behavior: 'smooth' });
   })));
 
   addEventListener('scroll', request, { passive: true });

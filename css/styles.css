@@ -22,6 +22,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.lenis { scroll-behavior: auto; } /* Lenis does the smoothing, see main.js */
 body { background: var(--page); color: #000; font-family: var(--body); font-size: 16px; }
 img, video { display: block; }
 ul { list-style: none; }
@@ -82,7 +83,7 @@ h1 span { display: block; color: var(--grey); }
 .why-head { margin-bottom: 32px; color: var(--grey); text-align: center; }
 .why-head h2 { font-size: 62px; font-weight: 800; font-variation-settings: "opsz" 96; line-height: 74px; }
 .fill-text { color: #000; }
-.fill-text span { color: var(--grey); transition: color .3s; }
+.fill-text span { color: var(--grey); transition: color .4s; }
 .fill-text .is-filled { color: #000; }
 .why-head p { margin-top: 12px; font-weight: 600; line-height: 22px; }
 .why-cards { display: flex; height: 380px; overflow: hidden; border-radius: var(--radius); background: #fff; }

@@ -1,3 +1,9 @@
+// Smooth scrolling for the whole page: mouse wheel, keyboard and menu links.
+// Touch screens keep their own natural scrolling.
+if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.pageScroll = new Lenis({ autoRaf: true, lerp: 0.08, smoothKeyboard: true, anchors: { duration: 1.4 } });
+}
+
 // Mobile menu
 const burger = document.querySelector('.burger');
 const header = document.querySelector('.header');
@@ -42,11 +48,11 @@ document.querySelectorAll('.fill-text').forEach((heading) => {
     node.replaceWith(...parts);
   });
 
-  // Starts as the heading enters the screen, ends when it reaches the middle
+  // Starts as the heading enters the screen, ends in the upper part of it
   function fill() {
     const box = heading.getBoundingClientRect();
     const start = Math.min(innerHeight * 0.85, box.top + scrollY);
-    const end = innerHeight * 0.5 - box.height;
+    const end = innerHeight * 0.35 - box.height;
     const filled = Math.round((start - box.top) / (start - end) * letters.length);
     letters.forEach((letter, i) => letter.classList.toggle('is-filled', i < filled));
   }
