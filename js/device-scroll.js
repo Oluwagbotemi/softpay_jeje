@@ -51,8 +51,11 @@
       const top = s.card.getBoundingClientRect().top + scrollY;
       const copy = s.card.querySelector('.feature-copy');
       const gap = parseFloat(getComputedStyle(s.pin).marginTop);
-      s.start = top + copy.offsetTop + copy.offsetHeight + gap;
-      s.length = s.card.offsetHeight - parseFloat(getComputedStyle(s.card).paddingBottom) - (s.start - top) - s.pin.offsetHeight;
+      // On phones the pin sits lower, centred, once the browser bars hide
+      const offset = Math.max(0, (innerHeight - s.pin.offsetHeight) / 2);
+      const natural = copy.offsetTop + copy.offsetHeight + gap;
+      s.start = top + natural - offset;
+      s.length = s.card.offsetHeight - parseFloat(getComputedStyle(s.card).paddingBottom) - natural - s.pin.offsetHeight;
     } else {
       s.start = s.scene.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(s.card).top);
       s.length = s.scene.offsetHeight - s.card.offsetHeight;

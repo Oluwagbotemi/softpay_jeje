@@ -52,7 +52,8 @@
   .has-scene .scene { height: auto; }
   .has-scene .feature { position: relative; top: auto; height: auto; padding: 48px 32px 8px; }
   .has-scene .feature::after { content: ""; display: block; height: var(--scroll); }
-  .has-scene .feature-pin { position: sticky; top: 0; height: 100svh; padding: 24px 0; }
+  /* Sized for the screen with browser bars showing, and centred when they hide */
+  .has-scene .feature-pin { position: sticky; top: calc((100dvh - 100svh) / 2); transition: top 400ms; height: 100svh; padding: 24px 0; }
   .has-scene .stage { flex: auto; height: auto; }
   .tag { padding: 12px 16px; line-height: 20px; }
   .feature-copy p { max-width: 640px; line-height: 24px; }
