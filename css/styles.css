@@ -97,32 +97,52 @@ h1 span { display: block; color: var(--grey); }
 
 /* Product panels */
 .panels { display: flex; flex-direction: column; gap: 24px; margin-inline: var(--page-gutter); }
-.feature { position: relative; display: grid; grid-template: "copy cta" auto "visual pills" 1fr / 654px 1fr; height: 736px; padding: 98px max(48px, (100% - 1200px) / 2); overflow: hidden; border-radius: var(--radius); background: #fff; }
+.feature { position: relative; display: grid; grid-template: "copy cta" auto "stage pills" 1fr / 654px 1fr; height: 736px; padding: 98px max(48px, (100% - 1200px) / 2) 32px; overflow: clip; border-radius: var(--radius); background: #fff; }
+.feature-pin { display: contents; }
 .feature-copy { grid-area: copy; }
 .tag { display: inline-block; padding: 12px 15px; border-radius: 48px; background: #f2f2f2; line-height: 19px; }
 .feature h2 { margin: 12px 0; font-size: 32px; font-weight: 600; line-height: 38px; }
 .feature-copy p { max-width: 633px; color: #5c5c5c; font-weight: 500; line-height: 19px; }
 .feature-cta { grid-area: cta; justify-self: end; margin: 120px 72px 0 0; }
 .feature-cta .btn-light { width: 203px; }
-.feature-visual { grid-area: visual; align-self: end; justify-self: center; margin-bottom: -98px; }
+
+/* 3D device. device-scroll.js sets the tilt and scales it to fit .stage */
+.stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; margin-top: 24px; }
+.device { position: absolute; left: 50%; top: 50%; translate: -50% -50%; transform-style: preserve-3d; will-change: transform; }
+.device img { position: relative; max-width: none; }
+.device-phone { --edge: #a9a7a2; --corner: 84px; --depth: 40px; width: 507px; height: 1044px; }
+.device-pos { --edge: #1d1d1d; --corner: 8px 8px 46px 46px; --depth: 56px; width: 479px; height: 1193px; }
+.device-body, .device-body i { position: absolute; inset: 0; transform-style: preserve-3d; }
+.device-body i { inset: 2px 8px 6px; border-radius: var(--corner); background: var(--edge); }
+.device-port { position: absolute; left: 50%; top: calc(100% - 5px); width: 200px; height: var(--depth); margin-left: -100px; transform: rotateX(-90deg); transform-origin: top; background: radial-gradient(circle, #3b3a38 3px, transparent 4px) 0 50% / 14px 14px repeat-x; -webkit-mask: linear-gradient(90deg, #000 62px, transparent 0 138px, #000 0); mask: linear-gradient(90deg, #000 62px, transparent 0 138px, #000 0); }
+.device-pos .device-port { display: none; }
 .stores { display: flex; gap: 6px; }
 .store { display: flex; align-items: center; gap: 7px; width: 120px; height: 40px; padding-left: 7px; border: 1px solid #a6a6a6; border-radius: 6px; background: #000; color: #fff; white-space: nowrap; }
 .store small { display: block; font-size: 9px; font-weight: 500; line-height: 10px; }
 .store b { display: block; font-size: 17px; font-weight: 500; line-height: 18px; letter-spacing: -.5px; }
 .store-google small { margin-bottom: 2px; }
 .store-google span img { transform: scaleY(-1); } /* exported flipped */
-.pills { grid-area: pills; align-self: end; justify-self: end; display: grid; gap: 18px; margin-right: 72px; }
+.pills { grid-area: pills; align-self: end; justify-self: end; display: grid; gap: 18px; margin: 0 72px 66px 0; }
 .pill { display: flex; gap: 4px; width: 203px; text-align: left; }
 .pill-icon { flex: none; padding: 8px; border-radius: 12px; background: #f1f1f1; }
 .pill-label { position: relative; z-index: 0; flex: 1; height: 40px; padding: 0 12px; overflow: hidden; border-radius: 12px; background: #f1f1f1; color: #5c5c5c; line-height: 40px; transition: background-color .3s, color .3s; }
 .pill-label::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 0; height: 100%; border-radius: 12px; background: var(--fill); transition: width .4s; }
 .pill:hover .pill-label { background: #e8e8e8; }
 .pill[aria-pressed="true"] .pill-label { background: var(--track); color: #fff; }
-.pill[aria-pressed="true"] .pill-label::before { width: 36%; }
+.pill[aria-pressed="true"] .pill-label::before { width: calc(var(--fill-to, .36) * 100%); }
 .pill-orange { --fill: #f25923; --track: #fbc4b3; }
 .pill-pink { --fill: #fc3b97; --track: #fdb8d9; }
 .pill-purple { --fill: #980ffa; --track: #d9adfd; }
 .pill-green { --fill: #0fad4b; --track: #abe0be; }
+
+/* Pinned scroll: the card holds while the device stands up and the pills advance */
+.has-scene .scene { --card: min(100vh - 48px, 880px); height: calc(var(--card) + 200vh); }
+.has-scene .feature { position: sticky; top: calc((100vh - var(--card)) / 2); height: var(--card); }
+.has-scene .pill-label::before { transition: none; }
+@media (max-height: 860px) {
+  .has-scene .feature { padding-top: 48px; }
+  .has-scene .pills { margin-bottom: 16px; }
+}
 
 /* Enterprise */
 .dark { padding: 98px 0; border-radius: var(--radius); background: #000; color: #e5e5e5; }

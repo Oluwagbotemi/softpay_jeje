@@ -4,7 +4,6 @@
 @media (max-width: 1280px) {
   .feature { grid-template-columns: 560px auto; }
   .feature-cta, .pills { margin-right: 0; }
-  .feature-visual { width: 560px; height: auto; }
   .enterprise-body { flex-direction: column; }
   .billing, .enterprise-copy { flex: none; }
   .enterprise-copy { flex-direction: row; gap: 48px; padding: 0; }
@@ -46,19 +45,28 @@
   .why-cards h3 { line-height: 30px; }
 
   .panels { gap: 16px; }
-  .feature { display: flex; flex-direction: column; gap: 24px; height: auto; padding: 48px 32px 0; }
+  .feature { display: block; height: auto; padding: 48px 32px 32px; }
+  /* Pills, device and buttons share one screen and stay pinned together */
+  .feature-pin { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+  .stage { height: 480px; margin: 0; }
+  .has-scene .scene { height: auto; }
+  .has-scene .feature { position: relative; top: auto; height: auto; padding: 48px 32px 8px; }
+  .has-scene .feature::after { content: ""; display: block; height: 200svh; }
+  .has-scene .feature-pin { position: sticky; top: 0; height: 100svh; padding: 24px 0; }
+  .has-scene .stage { flex: auto; height: auto; }
   .tag { padding: 12px 16px; line-height: 20px; }
   .feature-copy p { max-width: 640px; line-height: 24px; }
-  .feature-cta { align-self: flex-start; margin: 0; }
-  .feature-cta .btn-light { width: auto; }
+  .feature-cta { margin: 0; }
+  .feature-cta .btn-light { width: 100%; }
   .stores { gap: 8px; }
-  .store { gap: 8px; width: 136px; height: 44px; padding-left: 10px; }
+  .store { flex: auto; justify-content: center; gap: 8px; width: 50%; height: 44px; padding: 0; }
   .store small { font-size: 10px; }
   .store b { font-size: 18px; letter-spacing: 0; }
-  .pills { align-self: stretch; display: flex; flex-wrap: wrap; gap: 12px; }
-  .pills li { width: calc(50% - 6px); }
+  .pills, .has-scene .pills { align-self: stretch; display: flex; gap: 8px; margin: 0; }
+  .pills li { flex: 0 0 40px; min-width: 0; overflow: hidden; border-radius: 12px; transition: flex-grow 400ms; }
+  .pills li:has([aria-pressed="true"]) { flex-grow: 2; }
   .pill { width: 100%; }
-  .feature-visual { align-self: center; width: 100%; max-width: 640px; margin: 16px 0 0; }
+  .pill-label { min-width: 0; }
 
   .dark { padding: 64px 0; }
   .enterprise-head h2, .faq h2 { line-height: 44px; }
@@ -114,7 +122,9 @@
   .intro { margin-top: 16px; }
 
   .panels { gap: 12px; }
-  .feature { padding: 32px 32px 0; }
+  .feature { padding: 32px; }
+  .stage { height: 320px; margin: 0 -20px; }
+  .has-scene .feature { padding: 32px 32px 8px; }
   .feature h2 { font-size: 28px; line-height: 34px; }
 
   .dark { padding: 48px 0; }
@@ -155,8 +165,6 @@
   .story-cta { bottom: 12px; padding: 6px 14px; font-size: 14px; }
   .story-cta img { width: 24px; height: 24px; }
   .story-cta-icon { padding: 8px; }
-  .stores { width: 100%; }
-  .store { width: 50%; max-width: 136px; }
   .legend { gap: 12px; }
   .breakdown div { gap: 8px; }
   .breakdown dd { width: 36px; }
@@ -170,8 +178,10 @@
   .hero-actions .btn-primary { padding: 0 16px; }
   .btn-watch { padding: 0 14px 0 60px; }
   .stores { gap: 6px; }
-  .store { gap: 6px; padding-left: 6px; }
-  .pills li { width: 100%; }
+  .store { gap: 6px; }
+  .pills, .has-scene .pills { gap: 4px; }
+  .pills li { flex-basis: 32px; }
+  .pill-icon { width: 32px; padding: 8px 4px; }
   .store b { font-size: 16px; }
   .billing-panels, .stats { gap: 8px; }
   .stats .stat + .stat { padding-left: 8px; }
