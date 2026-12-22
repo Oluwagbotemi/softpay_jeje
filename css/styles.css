@@ -135,10 +135,13 @@ h1 span { display: block; color: var(--grey); }
 .pill-purple { --fill: #980ffa; --track: #d9adfd; }
 .pill-green { --fill: #0fad4b; --track: #abe0be; }
 
-/* Pinned scroll: the card holds while the device stands up and the pills advance */
-.has-scene .scene { --card: min(100vh - 48px, 880px); height: calc(var(--card) + 200vh); }
+/* Pinned scroll: the card holds while the device stands up, then the pills advance */
+.has-scene .scene { --card: min(100vh - 48px, 880px); height: calc(var(--card) + 400vh); }
 .has-scene .feature { position: sticky; top: calc((100vh - var(--card)) / 2); height: var(--card); }
-.has-scene .pill-label::before { transition: none; }
+.has-scene .pill-label { transition-duration: .6s; }
+/* The fill follows the scroll, then fades out once its pill is done */
+.has-scene .pill-label::before { width: calc(var(--fill-to, 0) * 100%); opacity: 0; transition: opacity .6s; }
+.has-scene .pill[aria-pressed="true"] .pill-label::before { opacity: 1; }
 @media (max-height: 860px) {
   .has-scene .feature { padding-top: 48px; }
   .has-scene .pills { margin-bottom: 16px; }

@@ -51,7 +51,7 @@
   .stage { height: 480px; margin: 0; }
   .has-scene .scene { height: auto; }
   .has-scene .feature { position: relative; top: auto; height: auto; padding: 48px 32px 8px; }
-  .has-scene .feature::after { content: ""; display: block; height: 200svh; }
+  .has-scene .feature::after { content: ""; display: block; height: 400svh; }
   .has-scene .feature-pin { position: sticky; top: 0; height: 100svh; padding: 24px 0; }
   .has-scene .stage { flex: auto; height: auto; }
   .tag { padding: 12px 16px; line-height: 20px; }
@@ -63,7 +63,7 @@
   .store small { font-size: 10px; }
   .store b { font-size: 18px; letter-spacing: 0; }
   .pills, .has-scene .pills { align-self: stretch; display: flex; gap: 8px; margin: 0; }
-  .pills li { flex: 0 0 40px; min-width: 0; overflow: hidden; border-radius: 12px; transition: flex-grow 400ms; }
+  .pills li { flex: 0 0 40px; min-width: 0; overflow: hidden; border-radius: 12px; transition: flex-grow 800ms cubic-bezier(.4, 0, .2, 1); }
   .pills li:has([aria-pressed="true"]) { flex-grow: 2; }
   .pill { width: 100%; }
   .pill-label { min-width: 0; }

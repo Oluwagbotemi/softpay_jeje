@@ -1,9 +1,13 @@
-// Product cards: as you scroll, the device tilts from lying back to upright
-// and the four pills advance. The whole device always fits inside its stage.
+// Product cards: as you scroll, the device first tilts from lying back to
+// upright, and only then do the four pills advance. The whole device always fits inside its stage.
 (() => {
   const TILT = 60;          // starting angle, as in Figma
   const PERSPECTIVE = 1900; // as in Figma
-  const TILT_END = 0.25;    // share of the pinned scroll spent standing up
+  // Shares of the pinned scroll: stand up, short pause, pills, short pause
+  const TILT_END = 0.42;
+  const PILLS_START = 0.48;
+  const PILLS_END = 0.96;
+  const GLIDE = 180;        // ms the motion takes to catch up with the scroll
   const START_FILL = 0.36;  // resting fill of an active pill in the design
 
   const root = document.documentElement;
@@ -18,7 +22,7 @@
     const depth = parseFloat(getComputedStyle(device).getPropertyValue('--depth'));
     // Thin slices behind the front image give the device its thickness
     const body = device.querySelector('.device-body');
-    for (let z = 2; z <= depth; z += 2) {
+    for (let z = 2; z <= depth; z += 4) {
       const slice = document.createElement('i');
       slice.style.transform = `translateZ(${-z}px)`;
       body.append(slice);
@@ -32,7 +36,7 @@
       pills: [...scene.querySelectorAll('.pill')],
       width: device.offsetWidth,
       height: device.offsetHeight,
-      tilt: null, travel: null,
+      progress: null, drawn: null,
     };
   });
 
@@ -44,11 +48,9 @@
       const gap = parseFloat(getComputedStyle(s.pin).marginTop);
       s.start = top + copy.offsetTop + copy.offsetHeight + gap;
       s.length = s.card.offsetHeight - parseFloat(getComputedStyle(s.card).paddingBottom) - (s.start - top) - s.pin.offsetHeight;
-      s.lead = innerHeight * 0.4; // begin to rise while the text scrolls away
     } else {
       s.start = s.scene.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(s.card).top);
       s.length = s.scene.offsetHeight - s.card.offsetHeight;
-      s.lead = 0;
     }
     s.stageWidth = s.stage.clientWidth;
     s.stageHeight = s.stage.clientHeight;
@@ -66,47 +68,57 @@
     const top = Math.min(...corners.map((c) => c.y));
     const bottom = Math.max(...corners.map((c) => c.y));
     const half = Math.max(...corners.map((c) => c.half));
-    const scale = Math.min(s.stageWidth / (half * 2), s.stageHeight / (bottom - top), 1);
+    // Soft minimum of the width and height fit: never too big, and no sudden
+    // change of pace when one limit takes over from the other
+    const wide = half * 2 / s.stageWidth;
+    const tall = (bottom - top) / s.stageHeight;
+    const scale = Math.min((wide ** 10 + tall ** 10) ** -0.1, 1);
     s.device.style.transform = `translateY(${-(top + bottom) / 2 * scale}px) scale(${scale}) perspective(${PERSPECTIVE}px) rotateX(${angle}rad)`;
   }
 
   function drawPills(s, travel) {
-    const position = Math.min(travel * s.pills.length, s.pills.length - 0.001);
-    const active = Math.floor(position);
+    const position = travel * s.pills.length;
+    const active = Math.min(Math.floor(position), s.pills.length - 1);
     s.pills.forEach((pill, i) => {
       const pressed = String(i === active);
       if (pill.getAttribute('aria-pressed') !== pressed) pill.setAttribute('aria-pressed', pressed);
+      const from = i === 0 ? START_FILL : 0; // the first pill rests part-filled during the tilt
+      pill.style.setProperty('--fill-to', from + (1 - from) * clamp(position - i));
     });
-    s.pills[active].style.setProperty('--fill-to', START_FILL + (1 - START_FILL) * (position - active));
   }
 
   let frame = 0;
-  function render() {
+  let last = 0;
+  function render(now) {
     frame = 0;
+    // Same glide at any screen refresh rate
+    const step = 1 - Math.exp(-Math.min(now - last, 50) / GLIDE);
+    last = now;
     let moving = false;
     for (const s of scenes) {
-      const scrolled = scrollY - s.start;
-      const targets = {
-        tilt: clamp((scrolled + s.lead) / (s.length * TILT_END + s.lead)),
-        travel: clamp(scrolled / s.length),
-      };
-      for (const key of ['tilt', 'travel']) {
-        const gap = targets[key] - (s[key] ?? targets[key]);
-        // Glide towards the scroll position so mouse wheels feel smooth too
-        s[key] = Math.abs(gap) < 0.0005 ? targets[key] : s[key] + gap * 0.16;
-        if (s[key] !== targets[key]) moving = true;
-      }
-      drawDevice(s, ease(s.tilt));
-      drawPills(s, s.travel);
+      const target = clamp((scrollY - s.start) / s.length);
+      const gap = target - (s.progress ?? target);
+      // One shared progress value, so the pills can never overtake the tilt
+      s.progress = Math.abs(gap) < 0.0001 ? target : s.progress + gap * step;
+      if (s.progress !== target) moving = true;
+      if (s.progress === s.drawn) continue;
+      s.drawn = s.progress;
+      drawDevice(s, ease(clamp(s.progress / TILT_END)));
+      drawPills(s, clamp((s.progress - PILLS_START) / (PILLS_END - PILLS_START)));
     }
     if (moving) request();
   }
-  const request = () => { if (!frame && canPin.matches) frame = requestAnimationFrame(render); };
+  function request() {
+    if (frame || !canPin.matches) return;
+    if (performance.now() - last > 100) last = performance.now(); // waking from rest
+    frame = requestAnimationFrame(render);
+  }
 
   function setup() {
     root.classList.toggle('has-scene', canPin.matches);
     scenes.forEach((s) => {
       measure(s);
+      s.drawn = null;
       if (!canPin.matches) {
         s.pills.forEach((pill) => pill.style.removeProperty('--fill-to'));
         drawDevice(s, 0);
@@ -118,7 +130,7 @@
   scenes.forEach((s) => s.pills.forEach((pill, i) => pill.addEventListener('click', (e) => {
     if (!canPin.matches) return; // main.js handles selection without the pinned scroll
     e.stopPropagation();
-    scrollTo({ top: s.start + s.length * (i + 0.5) / s.pills.length, behavior: 'smooth' });
+    scrollTo({ top: s.start + s.length * (PILLS_START + (PILLS_END - PILLS_START) * (i + 0.5) / s.pills.length), behavior: 'smooth' });
   })));
 
   addEventListener('scroll', request, { passive: true });
