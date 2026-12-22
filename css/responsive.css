@@ -1,5 +1,5 @@
 /* Responsive styles. Every value in this file is an even whole number.
-   Breakpoints: 1280 laptop, 1024 tablet, 768 mobile, 480 small mobile, 360 smallest phones. */
+   Breakpoints: 1280 laptop, 1024 tablet, 768 mobile, 480 small mobile, 360 and 340 smallest phones. */
 
 @media (max-width: 1280px) {
   .feature { grid-template-columns: 560px auto; }
@@ -101,7 +101,7 @@
 @media (max-width: 768px) {
   :root { --page-gutter: 12px; }
   .container, .faq { width: calc(100% - 40px); }
-  .dark .container, .faq { width: calc(100% - 32px); }
+  .dark .container, .faq { width: calc(100% - 64px); }
 
   /* Hero follows the mobile frame in Figma (node 130:1530) */
   .hero { margin-top: 24px; }
@@ -128,7 +128,7 @@
   .has-scene .feature { padding: 32px 32px 8px; }
   .feature h2 { font-size: 28px; line-height: 34px; }
 
-  .dark { padding: 48px 0; }
+  .dark { padding: 32px 0; }
   .enterprise-head h2, .faq h2 { font-size: 30px; line-height: 36px; }
   .enterprise-body { gap: 32px; margin: 32px 0; }
   .enterprise-copy { flex-direction: column; gap: 32px; }
@@ -160,12 +160,15 @@
   h1, .why-head h2 { font-size: 34px; line-height: 40px; }
   .story { height: 168px; }
   .story-logo { width: auto; height: 22px; }
+  .story-alpha .story-logo { width: 102px; }
   .story-logo.platedetect img:first-child { width: 24px; height: 22px; }
   .story-logo.platedetect img:last-child { width: 84px; height: 10px; }
   .story-pattern { zoom: 60%; }
-  .story-cta { bottom: 12px; padding: 6px 14px; font-size: 14px; }
-  .story-cta img { width: 24px; height: 24px; }
-  .story-cta-icon { padding: 8px; }
+  .story-cta { bottom: 12px; font-size: 14px; }
+  .story:is(.is-active, :focus-visible) .story-cta { padding: 8px 14px; }
+  .story-arrow { width: 24px; height: 24px; }
+  .enterprise-head h2 { font-size: 26px; line-height: 32px; }
+  .billing-card { zoom: 88%; }
   .legend { gap: 12px; }
   .breakdown div { gap: 8px; }
   .breakdown dd { width: 36px; }
@@ -197,10 +200,17 @@
   .total b { font-size: 18px; }
   .total span { font-size: 12px; white-space: nowrap; }
   .pill-label { padding: 0 8px; font-size: 14px; }
-  .story-logo { max-width: 100px; }
+  .enterprise-head h2 { font-size: 22px; line-height: 28px; }
+  .story-logo { max-width: 88px; }
   .story-logo.platedetect { gap: 4px; }
-  .story-logo.platedetect img:last-child { width: 72px; }
-  .story-cta { padding: 4px 10px; }
-  .story-cta-icon { padding: 8px; }
+  .story-logo.platedetect img:last-child { width: 60px; }
+  .story-cta { font-size: 12px; }
+  .story:is(.is-active, :focus-visible) .story-cta { padding: 8px 10px; }
+  .story-arrow { width: 20px; height: 20px; }
   .footer-top .btn { height: 44px; padding: 0 16px; }
+}
+
+@media (max-width: 340px) {
+  .enterprise-head h2 { font-size: 20px; line-height: 26px; }
+  .billing-card { zoom: 80%; }
 }

@@ -68,3 +68,21 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   intro.pause();
   intro.controls = true;
 }
+
+// Customer stories: a card lights up on hover. On touch screens the first tap
+// lights it up and the next one opens the story.
+const stories = [...document.querySelectorAll('.story')];
+const activateStory = (card) => stories.forEach((s) => s.classList.toggle('is-active', s === card));
+stories.forEach((card) => {
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') activateStory(card); });
+  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') activateStory(null); });
+  card.addEventListener('click', (e) => {
+    const noStoryYet = card.getAttribute('href') === '#stories'; // placeholder link
+    if (noStoryYet || !card.classList.contains('is-active')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    activateStory(card);
+  });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.story')) activateStory(null); });

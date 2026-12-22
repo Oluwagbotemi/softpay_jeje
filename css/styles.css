@@ -203,15 +203,21 @@ h1 span { display: block; color: var(--grey); }
 
 /* Customer stories */
 .stories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.story { position: relative; display: block; height: 314px; overflow: hidden; border-radius: 36px; background: #18181a; transition: background-color .2s; }
-.story:hover { background: #202023; }
-.story-lawma, .story-lawma:hover { background: #fc6200; }
-.story-pattern { position: absolute; left: 50%; top: 50%; max-width: none; transform: translate(-50%, -50%); }
-.story-lawma .story-pattern { top: calc(50% - 16px); }
-.story-alpha .story-pattern { object-fit: cover; opacity: .02; }
+.story { position: relative; display: block; height: 314px; overflow: hidden; border-radius: 36px; background: #18181a; transition: background-color .35s; }
+.story-pattern { position: absolute; left: 50%; top: 50%; max-width: none; opacity: .02; transform: translate(-50%, -50%); transition: opacity .35s; }
+.story-pattern-dots { top: calc(50% - 16px); }
+.story-alpha img { object-fit: cover; }
 .story-logo { position: absolute; left: 50%; top: 50%; object-fit: contain; transform: translate(-50%, -50%); }
-.story-cta { position: absolute; left: 50%; bottom: 21px; display: flex; align-items: center; gap: 2px; padding: 8px 24px; border-radius: 80px; background: #000; color: #fff; font-weight: 500; white-space: nowrap; transform: translateX(-50%); }
-.story-cta-icon { padding: 8px; background: #313135; }
+.story-cta { position: absolute; left: 50%; bottom: 21px; display: flex; align-items: center; padding: 8px; border-radius: 80px; background: #313135; color: #fff; font-weight: 500; white-space: nowrap; transform: translateX(-50%); transition: padding .35s, background-color .35s; }
+.story-label { max-width: 0; overflow: hidden; opacity: 0; transition: max-width .35s, opacity .35s; }
+.story-arrow { width: 32px; height: 32px; background: url("../assets/arrow-up-right.svg") center / contain no-repeat; }
+/* Active: hovered with a mouse, focused with the keyboard, or tapped (main.js) */
+.story:is(.is-active, :focus-visible) { background: #0085ff; }
+.story:is(.is-active, :focus-visible) .story-pattern { opacity: .15; }
+.story-alpha:is(.is-active, :focus-visible) .story-pattern { opacity: .05; }
+.story:is(.is-active, :focus-visible) .story-cta { padding: 8px 24px; background: #000; }
+.story:is(.is-active, :focus-visible) .story-label { max-width: 87px; opacity: 1; }
+.story:is(.is-active, :focus-visible) .story-arrow { margin-left: 2px; background-image: url("../assets/arrow-up-right-white.svg"); }
 
 /* FAQ */
 .faq { width: min(728px, 100% - 96px); margin: 180px auto 0; }
