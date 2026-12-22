@@ -81,7 +81,9 @@ h1 span { display: block; color: var(--grey); }
 .why { padding: 120px 0; }
 .why-head { margin-bottom: 32px; color: var(--grey); text-align: center; }
 .why-head h2 { font-size: 62px; font-weight: 800; font-variation-settings: "opsz" 96; line-height: 74px; }
-.why-head strong { color: #000; font-weight: inherit; }
+.fill-text { color: #000; }
+.fill-text span { color: var(--grey); transition: color .3s; }
+.fill-text .is-filled { color: #000; }
 .why-head p { margin-top: 12px; font-weight: 600; line-height: 22px; }
 .why-cards { display: flex; height: 380px; overflow: hidden; border-radius: var(--radius); background: #fff; }
 .why-cards li { position: relative; display: flex; flex: 1; flex-direction: column; justify-content: space-between; padding: 36px; }

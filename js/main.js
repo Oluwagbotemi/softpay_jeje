@@ -25,3 +25,32 @@ document.querySelectorAll('.pills').forEach((list) => {
     list.querySelectorAll('.pill').forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
   });
 });
+
+// Heading that fills with colour letter by letter as it scrolls into view
+document.querySelectorAll('.fill-text').forEach((heading) => {
+  heading.setAttribute('aria-label', heading.innerText.replace(/\s+/g, ' '));
+  const letters = [];
+  [...heading.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).forEach((node) => {
+    const parts = [...node.textContent].map((char) => {
+      if (!char.trim()) return char;
+      const span = document.createElement('span');
+      span.textContent = char;
+      span.setAttribute('aria-hidden', 'true');
+      letters.push(span);
+      return span;
+    });
+    node.replaceWith(...parts);
+  });
+
+  // Starts as the heading enters the screen, ends when it reaches the middle
+  function fill() {
+    const box = heading.getBoundingClientRect();
+    const start = Math.min(innerHeight * 0.85, box.top + scrollY);
+    const end = innerHeight * 0.5 - box.height;
+    const filled = Math.round((start - box.top) / (start - end) * letters.length);
+    letters.forEach((letter, i) => letter.classList.toggle('is-filled', i < filled));
+  }
+  addEventListener('scroll', fill, { passive: true });
+  addEventListener('resize', fill);
+  fill();
+});
