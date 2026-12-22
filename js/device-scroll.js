@@ -3,10 +3,13 @@
 (() => {
   const TILT = 60;          // starting angle, as in Figma
   const PERSPECTIVE = 1900; // as in Figma
-  // Shares of the pinned scroll: stand up, short pause, pills, short pause
-  const TILT_END = 0.42;
-  const PILLS_START = 0.48;
-  const PILLS_END = 0.96;
+  // Pinned scroll, in screen heights: stand up, short pause, pills, short pause.
+  // At a steady 1100px per second the tilt lasts about 1.2s on a laptop, 1s on a phone.
+  const TILT_LAPTOP = 1.4;
+  const TILT_PHONE = 1.4;
+  const PAUSE = 0.24;
+  const PILLS = 3.2;
+  const END = 0.16;
   const GLIDE = 180;        // ms the motion takes to catch up with the scroll
   const START_FILL = 0.36;  // resting fill of an active pill in the design
 
@@ -52,6 +55,11 @@
       s.start = s.scene.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(s.card).top);
       s.length = s.scene.offsetHeight - s.card.offsetHeight;
     }
+    const tilt = stacked.matches ? TILT_PHONE : TILT_LAPTOP;
+    const total = tilt + PAUSE + PILLS + END;
+    s.tiltEnd = tilt / total;
+    s.pillsStart = (tilt + PAUSE) / total;
+    s.pillsShare = PILLS / total;
     s.stageWidth = s.stage.clientWidth;
     s.stageHeight = s.stage.clientHeight;
   }
@@ -103,8 +111,8 @@
       if (s.progress !== target) moving = true;
       if (s.progress === s.drawn) continue;
       s.drawn = s.progress;
-      drawDevice(s, ease(clamp(s.progress / TILT_END)));
-      drawPills(s, clamp((s.progress - PILLS_START) / (PILLS_END - PILLS_START)));
+      drawDevice(s, ease(clamp(s.progress / s.tiltEnd)));
+      drawPills(s, clamp((s.progress - s.pillsStart) / s.pillsShare));
     }
     if (moving) request();
   }
@@ -115,6 +123,8 @@
   }
 
   function setup() {
+    const tilt = stacked.matches ? TILT_PHONE : TILT_LAPTOP;
+    root.style.setProperty('--scroll', `${(tilt + PAUSE + PILLS + END) * 100}${stacked.matches ? 'svh' : 'vh'}`);
     root.classList.toggle('has-scene', canPin.matches);
     scenes.forEach((s) => {
       measure(s);
@@ -130,7 +140,7 @@
   scenes.forEach((s) => s.pills.forEach((pill, i) => pill.addEventListener('click', (e) => {
     if (!canPin.matches) return; // main.js handles selection without the pinned scroll
     e.stopPropagation();
-    scrollTo({ top: s.start + s.length * (PILLS_START + (PILLS_END - PILLS_START) * (i + 0.5) / s.pills.length), behavior: 'smooth' });
+    scrollTo({ top: s.start + s.length * (s.pillsStart + s.pillsShare * (i + 0.5) / s.pills.length), behavior: 'smooth' });
   })));
 
   addEventListener('scroll', request, { passive: true });
