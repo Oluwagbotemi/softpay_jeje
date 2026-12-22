@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="117" height="52" viewBox="0 0 117 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Container">
+<g clip-path="url(#clip0_0_4)">
+<rect id="Shape" width="117" height="52" rx="26" fill="#D9ABFD"/>
+<rect id="Shape_2" x="94" y="21.8188" width="117" height="52" rx="26" fill="#980FFA"/>
+<rect id="Shape_3" x="-94" y="21.8188" width="117" height="52" rx="26" fill="#980FFA"/>
+<path id="Shape_4" d="M39.8325 21.3453C40.4539 19.5516 42.9908 19.5516 43.6122 21.3453L45.9989 28.2352C46.449 29.5345 45.4841 30.8899 44.1091 30.8899H39.3356C37.9606 30.8899 36.9957 29.5345 37.4458 28.2352L39.8325 21.3453Z" fill="white"/>
+<path id="Shape_5" d="M56.6079 21.3453C57.2293 19.5516 59.7662 19.5516 60.3875 21.3453L62.7743 28.2352C63.2244 29.5345 62.2594 30.8899 60.8845 30.8899H56.111C54.736 30.8899 53.7711 29.5345 54.2212 28.2352L56.6079 21.3453Z" fill="white"/>
+<path id="Shape_6" d="M73.3833 21.3453C74.0047 19.5516 76.5416 19.5516 77.1629 21.3453L79.5497 28.2352C79.9997 29.5345 79.0348 30.8899 77.6598 30.8899H72.8864C71.5114 30.8899 70.5465 29.5345 70.9966 28.2352L73.3833 21.3453Z" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="117" height="52" rx="26" fill="white"/>
+</clipPath>
+</defs>
+</svg>
