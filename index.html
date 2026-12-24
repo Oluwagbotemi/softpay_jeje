@@ -11,6 +11,7 @@
 <body>
   <div class="hero" id="top">
     <div class="hero-panel">
+      <div class="header-slot">
       <header class="header">
         <a href="#top" class="logo"><img src="assets/logo.webp" width="132" height="24" alt="SoftPAY"></a>
         <div class="menu" id="menu">
@@ -25,10 +26,11 @@
         </div>
         <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
       </header>
+      </div>
       <div class="hero-content">
         <div class="hero-title">
           <img src="assets/badge-blue.svg" width="117" height="52" alt="">
-          <h1><span>Better payment experiences</span> start with SoftPAY.</h1>
+          <h1><span>Better payment experiences</span> <span>start with SoftPAY.</span></h1>
         </div>
         <div class="hero-copy">
           <p>SoftPAY makes managing financial transactions and payments simpler for businesses of all sizes.</p>
@@ -78,21 +80,21 @@
       </div>
       <ul class="why-cards">
           <li>
-            <img src="assets/badge-blue.svg" width="117" height="52" alt="" loading="lazy">
+            <svg class="badge" width="117" height="52" viewBox="0 0 117 52" aria-hidden="true"><rect width="117" height="52" fill="#aad5fd"/><rect x="94" y="21.82" width="117" height="52" rx="26" fill="#0f8afa"/><rect x="-94" y="21.82" width="117" height="52" rx="26" fill="#0f8afa"/><g class="badge-dots" fill="#fff"><circle cx="39" cy="25.82" r="6"/><circle cx="59" cy="25.82" r="6"/><circle cx="79" cy="25.82" r="6"/></g></svg>
             <div>
               <h3>Move money with confidence</h3>
               <p>From everyday payments to bulk disbursements, enjoy a simpler and secure way to move money across your business.</p>
             </div>
           </li>
           <li>
-            <span class="badge-green" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="badge-green badge-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <div>
               <h3>Stay in control of your finances</h3>
               <p>Bring your accounts, payment approvals, pension remittance and other financial workflows together in one powerful platform.</p>
             </div>
           </li>
           <li>
-            <img src="assets/badge-purple.svg" width="117" height="52" alt="" loading="lazy">
+            <svg class="badge" width="117" height="52" viewBox="0 0 117 52" aria-hidden="true"><rect width="117" height="52" fill="#d9abfd"/><rect x="94" y="21.82" width="117" height="52" rx="26" fill="#980ffa"/><rect x="-94" y="21.82" width="117" height="52" rx="26" fill="#980ffa"/><g class="badge-dots" fill="#fff"><path d="M39.8325 21.3453C40.4539 19.5516 42.9908 19.5516 43.6122 21.3453L45.9989 28.2352C46.449 29.5345 45.4841 30.8899 44.1091 30.8899H39.3356C37.9606 30.8899 36.9957 29.5345 37.4458 28.2352L39.8325 21.3453Z"/><path d="M56.6079 21.3453C57.2293 19.5516 59.7662 19.5516 60.3875 21.3453L62.7743 28.2352C63.2244 29.5345 62.2594 30.8899 60.8845 30.8899H56.111C54.736 30.8899 53.7711 29.5345 54.2212 28.2352L56.6079 21.3453Z"/><path d="M73.3833 21.3453C74.0047 19.5516 76.5416 19.5516 77.1629 21.3453L79.5497 28.2352C79.9997 29.5345 79.0348 30.8899 77.6598 30.8899H72.8864C71.5114 30.8899 70.5465 29.5345 70.9966 28.2352L73.3833 21.3453Z"/></g></svg>
             <div>
               <h3>Collect payments with ease</h3>
               <p>Simplify how your business receives payments with flexible collection solutions designed around your customers and operational needs.</p>
@@ -336,5 +338,6 @@
   <script src="js/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/device-scroll.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </body>
 </html>

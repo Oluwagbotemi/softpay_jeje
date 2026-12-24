@@ -32,34 +32,41 @@ document.querySelectorAll('.pills').forEach((list) => {
   });
 });
 
-// Heading that fills with colour letter by letter as it scrolls into view
-document.querySelectorAll('.fill-text').forEach((heading) => {
-  heading.setAttribute('aria-label', heading.innerText.replace(/\s+/g, ' '));
-  const letters = [];
-  [...heading.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).forEach((node) => {
-    const parts = [...node.textContent].map((char) => {
-      if (!char.trim()) return char;
+// Text that fills with colour as it scrolls into view:
+// letter by letter in .fill-text, word by word in .lead
+function scrollFill(text, unit) {
+  const parts = [];
+  const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((node) => {
+    node.replaceWith(...node.textContent.split(unit).filter(Boolean).map((piece) => {
+      if (!piece.trim()) return piece;
       const span = document.createElement('span');
-      span.textContent = char;
-      span.setAttribute('aria-hidden', 'true');
-      letters.push(span);
+      span.textContent = piece;
+      parts.push(span);
       return span;
-    });
-    node.replaceWith(...parts);
+    }));
   });
 
-  // Starts as the heading enters the screen, ends in the upper part of it
+  // Starts as the text enters the screen, ends in the upper part of it
   function fill() {
-    const box = heading.getBoundingClientRect();
+    const box = text.getBoundingClientRect();
     const start = Math.min(innerHeight * 0.85, box.top + scrollY);
     const end = innerHeight * 0.35 - box.height;
-    const filled = Math.round((start - box.top) / (start - end) * letters.length);
-    letters.forEach((letter, i) => letter.classList.toggle('is-filled', i < filled));
+    const filled = Math.round((start - box.top) / (start - end) * parts.length);
+    parts.forEach((part, i) => part.classList.toggle('is-filled', i < filled));
   }
   addEventListener('scroll', fill, { passive: true });
   addEventListener('resize', fill);
   fill();
+  return parts;
+}
+document.querySelectorAll('.fill-text').forEach((heading) => {
+  heading.setAttribute('aria-label', heading.innerText.replace(/\s+/g, ' '));
+  scrollFill(heading, '').forEach((letter) => letter.setAttribute('aria-hidden', 'true'));
 });
+document.querySelectorAll('.lead').forEach((text) => scrollFill(text, /(\s+)/));
 
 // Intro video: no autoplay for visitors who prefer reduced motion
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
