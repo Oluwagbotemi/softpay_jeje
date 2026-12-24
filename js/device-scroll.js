@@ -39,6 +39,7 @@
       pin: scene.querySelector('.feature-pin'),
       stage: scene.querySelector('.stage'),
       pills: [...scene.querySelectorAll('.pill')],
+      screens: [...scene.querySelectorAll('.device-screens img')],
       width: device.offsetWidth,
       height: device.offsetHeight,
       progress: null, drawn: null,
@@ -89,9 +90,15 @@
     s.device.style.transform = `translateY(${-(top + bottom) / 2 * scale}px) scale(${scale}) perspective(${PERSPECTIVE}px) rotateX(${angle}rad)`;
   }
 
+  // The first pill shows the home screen; each later one slides its screen in
+  function showScreen(s, active) {
+    s.screens.forEach((screen, i) => screen.classList.toggle('is-shown', i < active));
+  }
+
   function drawPills(s, travel) {
     const position = travel * s.pills.length;
     const active = Math.min(Math.floor(position), s.pills.length - 1);
+    showScreen(s, active);
     s.pills.forEach((pill, i) => {
       const pressed = String(i === active);
       if (pill.getAttribute('aria-pressed') !== pressed) pill.setAttribute('aria-pressed', pressed);
@@ -137,18 +144,27 @@
       if (!canPin.matches) {
         s.pills.forEach((pill) => pill.style.removeProperty('--fill-to'));
         drawDevice(s, 0);
+        showScreen(s, s.pills.findIndex((pill) => pill.getAttribute('aria-pressed') === 'true'));
       }
     });
     request();
   }
 
   scenes.forEach((s) => s.pills.forEach((pill, i) => pill.addEventListener('click', (e) => {
-    if (!canPin.matches) return; // main.js handles selection without the pinned scroll
+    if (!canPin.matches) return showScreen(s, i); // main.js selects the pill without the pinned scroll
     e.stopPropagation();
     const top = s.start + s.length * (s.pillsStart + s.pillsShare * (i + 0.5) / s.pills.length);
     if (window.pageScroll) window.pageScroll.scrollTo(top, { duration: 1.2 });
     else scrollTo({ top, behavior: 'smooth' });
   })));
+
+  // Fetch the app screens a little before their card arrives, so none slides in blank
+  const near = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    near.unobserve(target);
+    target.querySelectorAll('.device-screens img').forEach((img) => { img.loading = 'eager'; });
+  }), { rootMargin: '1200px 0px' });
+  scenes.forEach((s) => near.observe(s.scene));
 
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', setup);
