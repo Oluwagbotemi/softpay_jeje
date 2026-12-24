@@ -1,4 +1,4 @@
-// Smaller interactions: floating header, dashboard, video and FAQ
+// Smaller interactions: floating header, dashboard and FAQ
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (n) => Math.min(1, Math.max(0, n));
@@ -65,16 +65,6 @@
   }));
 
   if (calm) return;
-
-  // Intro video grows to full width as it scrolls in
-  const intro = document.querySelector('.intro');
-  function growVideo() {
-    const arrived = clamp((innerHeight - intro.getBoundingClientRect().top) / (innerHeight * 0.7));
-    intro.style.transform = arrived < 1 ? `scale(${0.86 + 0.14 * arrived})` : '';
-  }
-  addEventListener('scroll', growVideo, { passive: true });
-  addEventListener('resize', growVideo);
-  growVideo();
 
   // Dashboard: rows appear one by one, amounts count up and the chart draws itself
   const COUNT_MS = 1600;

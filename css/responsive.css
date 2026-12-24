@@ -23,7 +23,7 @@
   .is-open .burger span:last-child { transform: translateY(-4px) rotate(-44deg); }
   .menu { position: absolute; top: 60px; left: 0; right: 0; display: none; padding: 12px; border-radius: 24px; background: #1c1c1c; box-shadow: 0 24px 48px #00000080; }
   .is-open .menu { display: block; }
-  .nav { flex-direction: column; align-items: stretch; padding: 0; border-radius: 0; background: none; }
+  .nav, .is-floating .nav { flex-direction: column; align-items: stretch; padding: 0; border-radius: 0; background: none; }
   .nav a { justify-content: space-between; height: 48px; padding: 0 16px; border-radius: 12px; font-size: 16px; }
   .nav .nav-secondary { margin-left: 0; font-weight: 500; }
   .nav .nav-secondary::before { display: none; }
